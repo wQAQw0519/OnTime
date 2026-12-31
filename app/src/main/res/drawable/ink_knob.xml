@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 拉桿的圓頭 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="round" app:inkFill="@color/wake_button" app:inkLine="@color/ink_gold" app:inkLine2="@color/ink_coral" app:inkWidth="2dp" app:inkHatch="0.3" app:inkSeed="5" app:inkWide="34dp" app:inkHigh="34dp"/>

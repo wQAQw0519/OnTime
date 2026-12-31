@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 輸入框：淡藍底，下緣描粗 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="field" app:inkFill="@color/tint_sky" app:inkLine="@color/ink_blue" app:inkLine2="@color/ink_violet" app:inkRadius="16dp" app:inkWidth="1.8dp" app:inkHatch="0.35" app:inkSeed="5"/>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 用程式排版的頁面（PaperFragment）裡，測試和鍵盤操作要找得到的東西 -->
+<resources>
+    <item name="paperBack" type="id" />
+    <item name="wakeMore" type="id" />
+    <item name="wakeName" type="id" />
+    <item name="wakeMessage" type="id" />
+    <item name="wakeSoon" type="id" />
+    <item name="wakeSave" type="id" />
+    <item name="mapPick" type="id" />
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 段落分隔：放射短線 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="note" app:inkLine="@color/ink_gold" app:inkLine2="@color/ink_coral" app:inkLine3="@color/ink_violet" app:inkWidth="1.8dp" app:inkPattern="3" app:inkSeed="4"/>

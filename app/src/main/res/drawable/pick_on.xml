@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 選到的選項 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/wake_pick_soft" app:inkLine="@color/ink_gold" app:inkLine2="@color/ink_coral" app:inkLine3="@color/ink_rose" app:inkRadius="20dp" app:inkDepth="1.5dp" app:inkWidth="2.2dp" app:inkHatch="0.7" app:inkSeed="4"/>

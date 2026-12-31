@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wake_primary">#FFD66B</color>
+    <color name="wake_on_primary">#2B2F77</color>
+    <color name="wake_background">#D5ECF9</color>
+    <color name="wake_surface">#FFFDF8</color>
+    <color name="wake_dialog">#FFFDF8</color>
+    <color name="wake_ink">#2B2F77</color>
+    <color name="wake_muted">#4A4F96</color>
+    <color name="wake_outline">#7B84BE</color>
+    <color name="wake_accent">#5A3FCB</color>
+    <color name="wake_tonal">#1A5A6FD8</color>
+    <color name="wake_button">#FFFFFF</color>
+    <color name="wake_card_edge">#405A6FD8</color>
+    <color name="scene_nav">#FFFDF8</color>
+    <color name="quiz_red">#B42027</color>
+    <color name="quiz_blue">#1555B0</color>
+    <color name="quiz_green">#216B39</color>
+    <color name="quiz_purple">#713995</color>
+    <color name="wake_danger">#B3264A</color>
+    <color name="wake_hint">#565B9C</color>
+    <color name="wake_pick_soft">#FFE9A8</color>
+    <!-- 手繪線條的七個顏色 -->
+    <color name="ink_gold">#F2A900</color>
+    <color name="ink_coral">#F2643A</color>
+    <color name="ink_rose">#D9479B</color>
+    <color name="ink_violet">#7B5BE6</color>
+    <color name="ink_blue">#2F6FE4</color>
+    <color name="ink_teal">#14A3B8</color>
+    <color name="ink_mint">#4FBF7F</color>
+    <!-- 淡淡的底色 -->
+    <color name="tint_butter">#FFF1C2</color>
+    <color name="tint_lilac">#E3DCFF</color>
+    <color name="tint_mint">#D3F1E2</color>
+    <color name="tint_sky">#D3E8FB</color>
+    <color name="tint_pink">#FFDDE8</color>
+    <color name="tint_peach">#FFE0D0</color>
+    <color name="btn_sleep">#D5DBFF</color>
+    <!-- 直接寫在桌布上的字，外圈描邊的顏色 -->
+    <color name="text_edge">#FFFFFF</color>
+    <!-- 最上面的時間和電量要不要用深色 -->
+    <bool name="dark_status_icons">true</bool>
+</resources>

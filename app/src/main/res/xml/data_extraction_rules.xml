@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   鬧鐘、行程、錄音、桌布照片和配對身分都只留在這支手機：不備份到雲端，換機搬家時也不帶走。
+   （Android 12 以上，manifest 的 allowBackup="false" 擋不住兩支手機直接搬家，所以在這裡寫明。
+   配對身分被複製到兩支手機，兩支都會去抽同一份驚喜包。
+   device_ 開頭的是還沒解鎖也讀得到的那一塊，重新開機時代班的鬧鐘清單放在那裡。）
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="."/>
+        <exclude domain="device_root" path="."/>
+        <exclude domain="file" path="."/>
+        <exclude domain="device_file" path="."/>
+        <exclude domain="database" path="."/>
+        <exclude domain="device_database" path="."/>
+        <exclude domain="sharedpref" path="."/>
+        <exclude domain="device_sharedpref" path="."/>
+        <exclude domain="external" path="."/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="."/>
+        <exclude domain="device_root" path="."/>
+        <exclude domain="file" path="."/>
+        <exclude domain="device_file" path="."/>
+        <exclude domain="database" path="."/>
+        <exclude domain="device_database" path="."/>
+        <exclude domain="sharedpref" path="."/>
+        <exclude domain="device_sharedpref" path="."/>
+        <exclude domain="external" path="."/>
+    </device-transfer>
+</data-extraction-rules>

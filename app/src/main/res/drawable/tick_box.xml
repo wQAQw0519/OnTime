@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 勾選框：選到時塗上顏色，裡面手畫一個勾 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/wake_button" app:inkFillOn="@color/tint_mint" app:inkLine="@color/ink_blue" app:inkLine2="@color/ink_violet" app:inkRadius="8dp" app:inkWidth="1.5dp" app:inkHatch="0.5" app:inkSeed="5" app:inkTick="true" app:inkWide="30dp" app:inkHigh="30dp"/>

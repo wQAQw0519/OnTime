@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 給建議時的便條 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/tint_mint" app:inkLine="@color/ink_mint" app:inkLine2="@color/ink_blue" app:inkRadius="24dp" app:inkWidth="1.6dp" app:inkHatch="0.45" app:inkSeed="6"/>

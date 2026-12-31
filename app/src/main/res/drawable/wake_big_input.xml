@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 響鈴頁的大輸入框 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="field" app:inkFill="@color/wake_button" app:inkLine="@color/ink_blue" app:inkLine2="@color/ink_violet" app:inkRadius="18dp" app:inkWidth="2.2dp" app:inkHatch="0" app:inkSeed="6"/>

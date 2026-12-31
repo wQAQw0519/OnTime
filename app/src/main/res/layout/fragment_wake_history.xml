@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" style="@style/WakePaperScroll">
+    <LinearLayout style="@style/WakePaper">
+        <Button android:id="@+id/wakeHistoryBack" style="@style/WakeBack" android:text="‹ 返回"/>
+        <TextView style="@style/WakeTitle" android:text="起床紀錄"/>
+        <TextView android:id="@+id/wakeAchievements" style="@style/WakeLead" android:layout_marginTop="0dp" android:text=""/>
+        <Button android:id="@+id/wakeHistoryStats" style="@style/WakeSecondary" android:layout_marginTop="14dp" android:text="看起床統計"/>
+        <LinearLayout android:id="@+id/wakeList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical"/>
+    </LinearLayout>
+</ScrollView>

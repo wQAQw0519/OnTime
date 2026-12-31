@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部導覽：整片的紙，上緣是波浪 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="sheet" app:inkFill="@color/scene_nav" app:inkWidth="1.8dp" app:inkSeed="5" app:inkPattern="1"/>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" style="@style/WakePaperScroll">
+    <LinearLayout style="@style/WakePaper">
+        <TextView style="@style/WakeTitle" android:text="朋友"/>
+        <TextView android:id="@+id/wakeConnectionHint" style="@style/WakeLead" android:layout_marginTop="0dp" android:text=""/>
+        <TextView android:id="@+id/wakeError" style="@style/WakeNotice" android:accessibilityLiveRegion="polite" android:visibility="gone"/>
+
+        <!-- 第一次使用：只要取個名字 -->
+        <LinearLayout android:id="@+id/wakeJoin" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical" android:visibility="gone">
+            <TextView android:id="@+id/wakeJoinTitle" style="@style/WakeCardTitle" android:text="先取個名字"/>
+            <TextView android:id="@+id/wakeJoinHint" style="@style/WakeSmall" android:text="朋友會看到這個名字。之後就能互相加好友、叫對方起床。"/>
+            <EditText android:id="@+id/wakeMyName" style="@style/WakeInput" android:hint="例如：小安" android:imeOptions="actionDone" android:inputType="text" android:maxLength="20"/>
+            <Button android:id="@+id/wakeConnect" style="@style/WakePrimary" android:text="開始使用"/>
+            <!-- 開發與測試用：連到自己架的伺服器。平常看不到，按住上面的標題才會出現 -->
+            <LinearLayout android:id="@+id/wakeDeveloper" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/WakeLabel" android:labelFor="@+id/wakeServerUrl" android:text="伺服器網址（測試用）"/>
+                <EditText android:id="@+id/wakeServerUrl" style="@style/WakeInput" android:layout_marginTop="6dp" android:hint="https://…" android:inputType="textUri"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 這一頁最重要的一件事 -->
+        <LinearLayout
+            android:id="@+id/wakeCreateFriend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/btn_primary"
+            android:clickable="true"
+            android:contentDescription="準備驚喜包，選鈴聲和小遊戲，時間由他決定"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="92dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="14dp">
+            <ImageView android:layout_width="64dp" android:layout_height="64dp" android:importantForAccessibility="no" android:src="@drawable/ico_gift"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView style="@style/HomeMainLabel" android:textColor="@color/wake_on_primary" android:textSize="26sp" android:text="準備驚喜包"/>
+                <TextView style="@style/WakeBody" android:layout_marginTop="2dp" android:textColor="@color/wake_on_primary" android:textSize="15sp" android:text="選鈴聲和小遊戲，時間由他決定"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/wakeFriendsCard" style="@style/WakeCard">
+            <TextView style="@style/WakeCardTitle" android:text="我的朋友"/>
+            <TextView android:id="@+id/wakeFriendsEmpty" style="@style/WakeSmall" android:text="還沒有朋友。把你的配對碼給他，或輸入他的配對碼。"/>
+            <LinearLayout android:id="@+id/wakeFriends" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+            <LinearLayout android:id="@+id/wakeCodes" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:baselineAligned="false" android:orientation="horizontal">
+                <Button android:id="@+id/wakeShowCode" style="@style/WakeHalf" android:text="我的配對碼"/>
+                <Button android:id="@+id/wakeEnterCode" style="@style/WakeHalf" android:layout_marginStart="10dp" android:text="輸入配對碼"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

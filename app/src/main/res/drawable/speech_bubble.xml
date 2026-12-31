@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 貓說話的對話框 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="speech" app:inkFill="@color/wake_button" app:inkLine="@color/ink_rose" app:inkLine2="@color/ink_gold" app:inkLine3="@color/ink_blue" app:inkRadius="30dp" app:inkWidth="1.6dp" app:inkHatch="0"/>

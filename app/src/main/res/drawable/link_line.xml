@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 文字連結底下的一條手畫線：貼著字的下緣，左右和字切齊 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:insetLeft="6dp" android:insetTop="4dp" android:insetRight="6dp" android:insetBottom="7dp">
+    <drawable class="com.example.myapplicationproject.ui.InkFrame"
+        app:inkKind="line" app:inkFill="#00000000" app:inkLine="@color/ink_blue" app:inkLine2="@color/ink_violet" app:inkLine3="@color/ink_rose" app:inkWidth="1.5dp" app:inkSeed="5"/>
+</inset>

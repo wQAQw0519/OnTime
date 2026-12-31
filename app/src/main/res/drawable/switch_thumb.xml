@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 開關的圓頭：關是紙色，開是奶油黃 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="round" app:inkFill="@color/wake_button" app:inkFillOn="@color/wake_primary" app:inkLine="@color/ink_gold" app:inkLine2="@color/ink_coral" app:inkWidth="1.7dp" app:inkHatch="0.7" app:inkSeed="7" app:inkWide="32dp" app:inkHigh="32dp"/>

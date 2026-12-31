@@ -1,0 +1,176 @@
+{
+  // OnTime 朋友叫醒的權限規則（Firebase Realtime Database）。
+  // 貼到 Firebase 主控台：Realtime Database →「規則」→ 整份換掉 →「發布」。
+  // 沒有寫在這裡的位置，誰都不能讀、不能寫。每一條都有測試，見 test_rules.py。
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    // 配對碼：知道這一組的人才讀得到那一格，沒辦法列出全部。10 分鐘後別人才能重用同一組。
+    // 只有給碼的人，和用它加成好友的人，才能把它刪掉
+    "codes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!newData.exists() && (!data.exists() || data.child('owner').val() === auth.uid || newData.parent().parent().child('box').child(data.child('owner').val()).child('links').child(auth.uid).exists())) || (newData.child('owner').val() === auth.uid && (!data.exists() || data.child('owner').val() === auth.uid || data.child('made').val() < now - 600000)))",
+        ".validate": "$code.matches(/^[2-9A-HJ-NP-Z]{8}$/) && newData.hasChildren(['owner', 'name', 'made'])",
+        "owner": { ".validate": "newData.val() === auth.uid" },
+        "name": { ".validate": "newData.isString() && newData.val().length <= 20 && newData.val().length >= 1" },
+        "made": { ".validate": "newData.isNumber() && newData.val() <= now && newData.val() > now - 60000" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    // 每個人一格信箱，只有本人能打開
+    "box": {
+      "$me": {
+        ".read": "auth != null && auth.uid === $me",
+        ".write": "auth != null && auth.uid === $me && !newData.exists()",
+
+        // 我的好友：要不要讓他叫我、有沒有封鎖，只有我能改。
+        // 朋友只能用我給的、還沒過期的配對碼把自己加進來，而且一開始一定是「還沒同意」；加進來的同時配對碼就用掉，不能再用第二次。
+        // 好友一定是兩邊的名單都有對方。移除的時候兩邊一起刪，誰都可以；刪掉以後，沒有新的配對碼，哪一邊都加不回來
+        "links": {
+          "$friend": {
+            ".write": "auth != null && (auth.uid === $me || auth.uid === $friend) && (!newData.exists() || (newData.parent().parent().parent().child($friend).child('links').child($me).exists() && (auth.uid === $me || (!data.exists() && newData.child('allow').val() === false && newData.child('block').val() === false && root.child('codes').child(newData.child('code').val()).child('owner').val() === $me && root.child('codes').child(newData.child('code').val()).child('made').val() > now - 600000 && !newData.parent().parent().parent().parent().child('codes').child(newData.child('code').val()).exists()))))",
+            ".validate": "$friend !== $me && newData.hasChildren(['name', 'allow', 'block'])",
+            "name": { ".validate": "newData.isString() && newData.val().length <= 20 && newData.val().length >= 1" },
+            "allow": { ".validate": "newData.isBoolean()" },
+            "block": { ".validate": "newData.isBoolean()" },
+            "code": { ".validate": "newData.isString() && newData.val().length <= 8 && newData.val().length >= 8" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        // 朋友給我看的：他幾點起床、手機好了沒、結果。只有他自己寫得進來，我也改不了。
+        // 太舊的時間和結果我可以清掉；移除好友時我可以整份丟掉
+        "view": {
+          "$friend": {
+            ".write": "auth != null && ((!newData.exists() && (auth.uid === $friend || auth.uid === $me)) || (auth.uid === $friend && root.child('box').child($me).child('links').child($friend).exists()))",
+            ".validate": "newData.hasChildren(['allow'])",
+            "target": {
+              ".write": "auth != null && auth.uid === $me && !newData.exists()",
+              ".validate": "newData.hasChildren(['at', 'closed'])",
+              "at": { ".validate": "newData.isNumber()" },
+              "wall": { ".validate": "newData.isString() && newData.val().length <= 16" },
+              "tz": { ".validate": "newData.isString() && newData.val().length <= 64" },
+              "closed": { ".validate": "newData.isBoolean()" },
+              "ready": { ".validate": "newData.isBoolean()" },
+              "people": { ".validate": "newData.isNumber()" },
+              "maxLevel": { ".validate": "newData.isString() && newData.val().length <= 8" },
+              "voice": { ".validate": "newData.isBoolean()" },
+              "quiet": { ".validate": "newData.isBoolean()" },
+              "joined": { ".validate": "newData.isBoolean()" },
+              "winnerNick": { ".validate": "newData.isString() && newData.val().length <= 24" },
+              "iWon": { ".validate": "newData.isBoolean()" },
+              "snoozed": { ".validate": "newData.isNumber()" },
+              "result": { ".validate": "newData.isString() && newData.val().length <= 8" },
+              "reply": { ".validate": "newData.isString() && newData.val().length <= 60" },
+              "$other": { ".validate": false }
+            },
+            "last": {
+              ".write": "auth != null && auth.uid === $me && !newData.exists()",
+              ".validate": "newData.hasChildren(['at'])",
+              "at": { ".validate": "newData.isNumber()" },
+              "winnerNick": { ".validate": "newData.isString() && newData.val().length <= 24" },
+              "iWon": { ".validate": "newData.isBoolean()" },
+              "snoozed": { ".validate": "newData.isNumber()" },
+              "result": { ".validate": "newData.isString() && newData.val().length <= 8" },
+              "reply": { ".validate": "newData.isString() && newData.val().length <= 60" },
+              "$other": { ".validate": false }
+            },
+            "pack": {
+              ".validate": "newData.hasChildren(['ver', 'state'])",
+              "ver": { ".validate": "newData.isNumber()" },
+              "state": { ".validate": "newData.isString() && newData.val().length <= 8" },
+              "got": { ".validate": "newData.isBoolean()" },
+              "$other": { ".validate": false }
+            },
+            "stats": {
+              "$name": { ".validate": "$name.matches(/^(rate|avg|snoozes|streak|total|selfRate|selfTotal|friendRate|friendTotal)$/) && newData.isNumber() && newData.val() >= -1 && newData.val() <= 99999" }
+            },
+            "allow": { ".validate": "newData.isBoolean()" },
+            "tz": { ".validate": "newData.isString() && newData.val().length <= 64" },
+            "used": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        // 有一包驚喜在等我：只寫是誰、第幾版。內容在 big
+        "packs": {
+          "$friend": {
+            ".write": "auth != null && ((!newData.exists() && (auth.uid === $friend || auth.uid === $me)) || (auth.uid === $friend && root.child('box').child($me).child('links').child($friend).child('allow').val() === true && root.child('box').child($me).child('links').child($friend).child('block').val() === false && root.child('box').child($friend).child('links').child($me).child('block').val() !== true))",
+            ".validate": "newData.hasChildren(['ver', 'nick'])",
+            "ver": { ".validate": "newData.isNumber()" },
+            "nick": { ".validate": "newData.isString() && newData.val().length <= 24 && newData.val().length >= 1" },
+            "remind": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        // 留言：一位朋友最多 10 則（n0 到 n9），我收走之前不能蓋掉。我同意的朋友才看得到哪幾格有放
+        "notes": {
+          "$friend": {
+            ".read": "auth != null && auth.uid === $friend && root.child('box').child($me).child('links').child($friend).child('allow').val() === true && root.child('box').child($me).child('links').child($friend).child('block').val() === false && root.child('box').child($friend).child('links').child($me).child('block').val() !== true",
+            ".write": "auth != null && !newData.exists() && (auth.uid === $friend || auth.uid === $me)",
+            "$slot": {
+              ".write": "auth != null && ((!newData.exists() && (auth.uid === $friend || auth.uid === $me)) || (auth.uid === $friend && !data.exists() && root.child('box').child($me).child('links').child($friend).child('allow').val() === true && root.child('box').child($me).child('links').child($friend).child('block').val() === false && root.child('box').child($friend).child('links').child($me).child('block').val() !== true))",
+              ".validate": "$slot.matches(/^n[0-9]$/) && newData.hasChildren(['nick', 'at'])",
+              "nick": { ".validate": "newData.isString() && newData.val().length <= 24 && newData.val().length >= 1" },
+              "text": { ".validate": "newData.isString() && newData.val().length <= 200" },
+              "sticker": { ".validate": "newData.isString() && newData.val().length <= 32" },
+              "voice": { ".validate": "newData.isBoolean()" },
+              "at": { ".validate": "newData.isNumber() && newData.val() <= now && newData.val() > now - 60000" },
+              "wake": { ".validate": "newData.isNumber()" },
+              "$other": { ".validate": false }
+            }
+          }
+        }
+      }
+    },
+
+    // 比較大的東西：驚喜包的內容和語音。我收下就刪掉
+    "big": {
+      "$me": {
+        ".read": "auth != null && auth.uid === $me",
+        ".write": "auth != null && auth.uid === $me && !newData.exists()",
+        "$friend": {
+          ".write": "auth != null && !newData.exists() && (auth.uid === $friend || auth.uid === $me)",
+
+          // 驚喜包只能有這些欄位。沒有任何一格放得下時間，所以朋友改不了幾點響
+          "pack": {
+            ".write": "auth != null && ((!newData.exists() && (auth.uid === $friend || auth.uid === $me)) || (auth.uid === $friend && root.child('box').child($me).child('links').child($friend).child('allow').val() === true && root.child('box').child($me).child('links').child($friend).child('block').val() === false && root.child('box').child($friend).child('links').child($me).child('block').val() !== true))",
+            ".validate": "newData.hasChildren(['ver', 'nick', 'tone'])",
+            "quiz": {
+              ".validate": "newData.hasChildren()",
+              "$i": {
+                ".validate": "$i.matches(/^[0-9]$/) && newData.hasChildren(['q', 'a'])",
+                "q": { ".validate": "newData.isString() && newData.val().length <= 80 && newData.val().length >= 1" },
+                "a": { ".validate": "newData.isString() && newData.val().length <= 20 && newData.val().length >= 1" },
+                "$other": { ".validate": false }
+              }
+            },
+            "ver": { ".validate": "newData.isNumber()" },
+            "nick": { ".validate": "newData.isString() && newData.val().length <= 24 && newData.val().length >= 1" },
+            "tone": { ".validate": "newData.isString() && newData.val().length <= 64 && newData.val().length >= 1" },
+            "vibrate": { ".validate": "newData.isBoolean()" },
+            "kind": { ".validate": "newData.isString() && newData.val().length <= 64" },
+            "difficulty": { ".validate": "newData.isString() && newData.val().length <= 64" },
+            "count": { ".validate": "newData.isNumber()" },
+            "customMax": { ".validate": "newData.isNumber()" },
+            "customStyle": { ".validate": "newData.isString() && newData.val().length <= 64" },
+            "customPairs": { ".validate": "newData.isNumber()" },
+            "message": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "audio": { ".validate": "newData.isString() && newData.val().length <= 2700000" },
+            "$other": { ".validate": false }
+          },
+
+          // 語音留言
+          "$slot": {
+            ".write": "auth != null && ((!newData.exists() && (auth.uid === $friend || auth.uid === $me)) || (auth.uid === $friend && !data.exists() && root.child('box').child($me).child('links').child($friend).child('allow').val() === true && root.child('box').child($me).child('links').child($friend).child('block').val() === false && root.child('box').child($friend).child('links').child($me).child('block').val() !== true))",
+            ".validate": "$slot.matches(/^n[0-9]$/) && newData.isString() && newData.val().length <= 400000"
+          }
+        }
+      }
+    }
+  }
+}

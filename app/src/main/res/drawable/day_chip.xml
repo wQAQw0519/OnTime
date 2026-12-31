@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 星期幾：手畫的圓，選到就塗滿 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="round" app:inkFill="@color/wake_button" app:inkFillOn="@color/wake_primary" app:inkLine="@color/ink_blue" app:inkLine2="@color/ink_violet" app:inkWidth="1.4dp" app:inkHatch="0.6" app:inkSeed="3"/>

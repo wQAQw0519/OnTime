@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 手繪的底和框（ui/InkFrame.kt） -->
+    <declare-styleable name="InkFrame">
+        <attr name="inkKind" format="enum">
+            <enum name="box" value="0"/><enum name="round" value="1"/><enum name="speech" value="2"/><enum name="sheet" value="3"/>
+            <enum name="note" value="4"/><enum name="field" value="5"/><enum name="spot" value="6"/><enum name="line" value="7"/>
+        </attr>
+        <attr name="inkFill" format="color"/>
+        <attr name="inkFillOn" format="color"/>
+        <attr name="inkLine" format="color"/>
+        <attr name="inkLine2" format="color"/>
+        <attr name="inkLine3" format="color"/>
+        <attr name="inkRadius" format="dimension"/>
+        <attr name="inkDepth" format="dimension"/>
+        <attr name="inkWidth" format="dimension"/>
+        <attr name="inkHatch" format="float"/>
+        <attr name="inkSeed" format="integer"/>
+        <attr name="inkPattern" format="integer"/>
+        <attr name="inkTick" format="boolean"/>
+        <attr name="inkWide" format="dimension"/>
+        <attr name="inkHigh" format="dimension"/>
+    </declare-styleable>
+    <!-- 線條貓（pet/CatView.kt）。catPose 的順序要和 PetPose 一樣；catHead 是頭有多寬 -->
+    <declare-styleable name="CatView">
+        <attr name="catPose" format="enum">
+            <enum name="idle" value="0"/><enum name="wave" value="1"/><enum name="think" value="2"/><enum name="yawn" value="3"/><enum name="sleep" value="4"/>
+            <enum name="wake" value="5"/><enum name="happy" value="6"/><enum name="comfort" value="7"/><enum name="wheel" value="8"/><enum name="gift" value="9"/>
+        </attr>
+        <attr name="catHead" format="dimension"/>
+        <attr name="catFlip" format="boolean"/>
+    </declare-styleable>
+</resources>

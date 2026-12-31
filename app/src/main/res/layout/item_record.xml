@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 一次出門的紀錄：沒有框，只有底下一條手畫的線 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/wake_row"
+    android:orientation="vertical"
+    android:paddingTop="14dp"
+    android:paddingBottom="16dp">
+    <TextView
+        android:id="@+id/tvRecordText"
+        style="@style/WakeBody"
+        android:layout_marginTop="0dp"
+        android:textSize="16sp"/>
+    <!-- 三段時間的比例：準備、路上、下車後走到 -->
+    <LinearLayout
+        android:id="@+id/recordBar"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:layout_marginTop="8dp"
+        android:importantForAccessibility="no"
+        android:orientation="horizontal">
+        <View android:id="@+id/barPrep" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/leg_prep"/>
+        <View android:id="@+id/barTravel" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/leg_travel"/>
+        <View android:id="@+id/barLast" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:background="@drawable/leg_last"/>
+    </LinearLayout>
+    <TextView
+        android:id="@+id/tvRecordParts"
+        style="@style/WakeSmall"
+        android:layout_marginTop="6dp"/>
+</LinearLayout>

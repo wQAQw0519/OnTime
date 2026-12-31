@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部導覽：選到的那一格 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:insetLeft="8dp" android:insetTop="11dp" android:insetRight="8dp" android:insetBottom="2dp">
+    <drawable class="com.example.myapplicationproject.ui.InkFrame"
+        app:inkKind="spot" app:inkFill="#00000000" app:inkFillOn="@color/wake_pick_soft" app:inkLine="#00000000" app:inkRadius="26dp" app:inkWidth="0dp" app:inkHatch="0.7" app:inkSeed="9"/>
+</inset>

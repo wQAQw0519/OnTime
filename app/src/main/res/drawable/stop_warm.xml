@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 時間線的最後一站 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="round" app:inkFill="@color/wake_button" app:inkFillOn="@color/wake_pick_soft" app:inkLine="@color/ink_coral" app:inkLine2="@color/ink_gold" app:inkWidth="1.5dp" app:inkHatch="0" app:inkSeed="6"/>

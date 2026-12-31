@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 我要睡了：淡紫藍的筆觸 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/btn_sleep" app:inkLine="@color/ink_violet" app:inkLine2="@color/ink_blue" app:inkRadius="26dp" app:inkDepth="3dp" app:inkWidth="1.8dp" app:inkHatch="0.7" app:inkSeed="11"/>

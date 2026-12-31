@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首頁其他功能的泡泡 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="round" app:inkFill="@color/wake_button" app:inkLine="@color/ink_blue" app:inkLine2="@color/ink_teal" app:inkLine3="@color/ink_mint" app:inkDepth="2dp" app:inkWidth="1.6dp" app:inkHatch="0" app:inkSeed="2"/>

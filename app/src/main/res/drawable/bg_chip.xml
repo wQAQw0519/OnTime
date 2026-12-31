@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 短選項：白紙小圓角，選到變奶油黃、線變粗 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/wake_button" app:inkFillOn="@color/wake_pick_soft" app:inkLine="@color/ink_blue" app:inkLine2="@color/ink_violet" app:inkRadius="20dp" app:inkWidth="1.4dp" app:inkHatch="0.35" app:inkSeed="6"/>

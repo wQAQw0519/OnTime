@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 一般按鈕：白紙、藍色到青色的細線 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/wake_button" app:inkLine="@color/ink_violet" app:inkLine2="@color/ink_blue" app:inkLine3="@color/ink_teal" app:inkRadius="20dp" app:inkDepth="1.5dp" app:inkWidth="1.4dp" app:inkHatch="0" app:inkSeed="4"/>

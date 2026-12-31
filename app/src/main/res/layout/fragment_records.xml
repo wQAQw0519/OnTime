@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" style="@style/WakePaperScroll">
+    <LinearLayout style="@style/WakePaper">
+        <TextView style="@style/WakeTitle" android:text="紀錄"/>
+        <LinearLayout android:id="@+id/recordTiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical"/>
+
+        <LinearLayout style="@style/WakeCard">
+            <TextView style="@style/WakeCardTitle" android:text="出門打卡"/>
+            <TextView android:id="@+id/tvStats" style="@style/WakeBody" android:layout_marginTop="4dp" android:text=""/>
+            <TextView android:id="@+id/tvRecordsEmpty" style="@style/WakeSmall" android:text="還沒有紀錄。出門那天在首頁點「出門打卡」，這裡就會出現。" android:visibility="gone"/>
+        </LinearLayout>
+
+        <!-- 依過去紀錄給的建議 -->
+        <LinearLayout android:id="@+id/layoutSuggestionCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/tip_note" android:orientation="vertical" android:paddingStart="18dp" android:paddingTop="14dp" android:paddingEnd="18dp" android:paddingBottom="20dp">
+            <TextView android:id="@+id/tvSuggestionHeader" style="@style/WakeCardTitle" android:text=""/>
+            <TextView android:id="@+id/tvSuggestionDetails" style="@style/WakeSmall" android:textColor="@color/wake_ink" android:text=""/>
+            <Button android:id="@+id/btnApplySuggestion" style="@style/WakeSecondary" android:layout_marginTop="14dp" android:text="照這個建議調整行程"/>
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvRecords" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:nestedScrollingEnabled="false" android:overScrollMode="never"/>
+        <Button android:id="@+id/btnMoreRecords" style="@style/WakeLink" android:layout_gravity="center_horizontal" android:text="看更早的" android:visibility="gone"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,40 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 白天、晚上只有這一份主題；兩邊不一樣的都放在 values/colors.xml 和 values-night/colors.xml，才不會只改到一邊 -->
+    <style name="Base.Theme.MyApplicationproject" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 版面檔裡的字也自己照詞換行（ui/Words.kt） -->
+        <item name="viewInflaterClass">com.example.myapplicationproject.ui.WordsInflater</item>
+        <item name="android:fontFamily">@font/iansui</item>
+        <item name="fontFamily">@font/iansui</item>
+        <item name="colorPrimary">@color/wake_primary</item>
+        <item name="colorOnPrimary">@color/wake_on_primary</item>
+        <item name="colorPrimaryContainer">@color/wake_tonal</item>
+        <item name="colorOnPrimaryContainer">@color/wake_ink</item>
+        <item name="colorSecondary">@color/wake_primary</item>
+        <item name="colorOnSecondary">@color/wake_on_primary</item>
+        <item name="colorSecondaryContainer">@color/wake_tonal</item>
+        <item name="colorOnSecondaryContainer">@color/wake_ink</item>
+        <item name="colorTertiary">@color/wake_accent</item>
+        <item name="colorOnTertiary">@color/wake_on_primary</item>
+        <item name="colorTertiaryContainer">@color/wake_tonal</item>
+        <item name="colorOnTertiaryContainer">@color/wake_ink</item>
+        <item name="colorSurface">@color/wake_dialog</item>
+        <item name="colorOnSurface">@color/wake_ink</item>
+        <item name="colorSurfaceVariant">@color/wake_tonal</item>
+        <item name="colorOnSurfaceVariant">@color/wake_muted</item>
+        <item name="colorSurfaceContainerLowest">@color/wake_dialog</item>
+        <item name="colorSurfaceContainerLow">@color/wake_dialog</item>
+        <item name="colorSurfaceContainer">@color/wake_dialog</item>
+        <item name="colorSurfaceContainerHigh">@color/wake_dialog</item>
+        <item name="colorSurfaceContainerHighest">@color/wake_dialog</item>
+        <item name="colorOutline">@color/wake_outline</item>
+        <item name="colorOutlineVariant">@color/wake_card_edge</item>
+        <item name="android:colorBackground">@color/wake_background</item>
+        <item name="android:windowBackground">@color/wake_background</item>
+        <item name="android:windowLightStatusBar">@bool/dark_status_icons</item>
+        <item name="android:colorAccent">@color/wake_accent</item>
+        <item name="alertDialogTheme">@style/WakeDialog</item>
+        <item name="android:alertDialogTheme">@style/WakeDialog</item>
+        <item name="materialAlertDialogTheme">@style/WakeDialog</item>
+    </style>
+    <style name="Theme.MyApplicationproject" parent="Base.Theme.MyApplicationproject" />
+</resources>

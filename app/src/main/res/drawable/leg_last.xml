@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 出門紀錄裡「下車後走到」那一段：像用色鉛筆塗的一小條，長度照分鐘數 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/tint_mint" app:inkLine="@color/ink_teal" app:inkLine2="@color/ink_mint" app:inkRadius="9dp" app:inkWidth="1.5dp" app:inkHatch="1" app:inkSeed="13"/>

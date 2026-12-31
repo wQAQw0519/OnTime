@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 段落：不加框，只用一條流動的長線分開 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="note" app:inkLine="@color/ink_violet" app:inkLine2="@color/ink_teal" app:inkLine3="@color/ink_coral" app:inkWidth="1.8dp" app:inkPattern="0"/>

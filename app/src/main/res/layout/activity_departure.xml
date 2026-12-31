@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 出門時間到時的全螢幕「現在起身」畫面。外層可捲動，小螢幕也看得到滑桿與按鈕。 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/departureRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false" android:scrollbars="none">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_vertical">
+        <LinearLayout style="@style/WakePaper">
+            <com.example.myapplicationproject.pet.CatView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:importantForAccessibility="no" app:catHead="92dp" app:catPose="wake" />
+            <TextView style="@style/WakeLead" android:layout_marginTop="6dp" android:gravity="center" android:text="出門時間到了" />
+            <TextView android:id="@+id/tvDepartureAction" style="@style/WakeBody" android:layout_marginTop="2dp" android:gravity="center" android:textSize="40sp" android:textStyle="bold" android:lineSpacingExtra="2dp" android:text="現在起身，\n準備出門" />
+            <TextView android:id="@+id/tvDepartureDestination" style="@style/WakeLead" android:layout_marginTop="4dp" android:gravity="center" android:textSize="19sp" />
+            <LinearLayout style="@style/WakeCard" android:background="@drawable/note_dots">
+                <TextView style="@style/WakeCardTitle" android:gravity="center" android:text="向右滑到底，表示你起身了" />
+                <SeekBar android:id="@+id/sbDepartureConfirm" style="@style/WakeSeek" android:layout_width="match_parent" android:layout_height="64dp" android:layout_marginTop="6dp" android:max="100" android:contentDescription="向右滑到底確認已起身" />
+            </LinearLayout>
+            <Button android:id="@+id/btnDepartureSnooze" style="@style/WakeSecondary" android:layout_marginTop="10dp" android:text="再 5 分鐘（只能延一次）" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ico_today" android:title="今天"/>
+    <item android:id="@+id/nav_wake" android:icon="@drawable/ico_friends" android:title="朋友"/>
+    <item android:id="@+id/nav_records" android:icon="@drawable/ico_records" android:title="紀錄"/>
+    <item android:id="@+id/nav_profile" android:icon="@drawable/ico_settings" android:title="設定"/>
+</menu>

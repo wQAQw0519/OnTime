@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首頁左上角的日期：貼一小張紙標籤，不管桌布畫了什麼都看得清楚 -->
+<drawable class="com.example.myapplicationproject.ui.InkFrame" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:inkKind="box" app:inkFill="@color/wake_surface" app:inkLine="@color/ink_gold" app:inkLine2="@color/ink_rose" app:inkRadius="12dp" app:inkWidth="1.3dp" app:inkHatch="0" app:inkSeed="8"/>

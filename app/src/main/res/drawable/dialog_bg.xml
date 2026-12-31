@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 對話框：一張紙，外面一圈會變色的線 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:insetLeft="16dp" android:insetRight="16dp" android:insetTop="16dp" android:insetBottom="16dp">
+    <drawable class="com.example.myapplicationproject.ui.InkFrame" app:inkKind="box" app:inkFill="@color/wake_dialog" app:inkLine="@color/ink_violet" app:inkLine2="@color/ink_teal" app:inkLine3="@color/ink_coral" app:inkRadius="30dp" app:inkWidth="2dp" app:inkHatch="0" app:inkSeed="12"/>
+</inset>
